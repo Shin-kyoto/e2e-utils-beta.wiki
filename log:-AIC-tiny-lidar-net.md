@@ -23,6 +23,9 @@
 
 <img width="2465" height="800" alt="Screenshot from 2025-12-04 12-46-31" src="https://github.com/user-attachments/assets/70440605-4515-47cd-9e27-717ab6c61402" />
 
+<img width="2465" height="800" alt="Screenshot from 2025-12-04 12-47-04" src="https://github.com/user-attachments/assets/e3bfaff1-b674-4338-b1a2-5f84894c8b19" />
+
+
 </details>
 
 ### AWSIM初期位置
