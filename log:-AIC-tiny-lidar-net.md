@@ -62,6 +62,29 @@ QoS profile:
     - model_deployment
     - train.py
 
+## ポテンシャル
+
+- TinyLiDARNet
+  - pros: 一周走りきれる, CPUのみで推論OK, 学習にGPUは必要だが学習が軽いのでGoogle Colabでもおそらく回せる(試してはいないが、pytorch CPUでも学習できるかも)
+    - GPUで挫折する人は結構多い。CPUのみ、となると結構おおっとなる。
+    - Colab: 90%の確信度
+    - torch.device("cpu")で5-6時間以内に学習が回るか: 60%の確信度
+  - cons: sensor inputがない(2D LiDAR)ので、E2Eというのは嘘。実際には自己位置推定から疑似LiDARを作っているだけ。image inputがない。
+    - 2つめのconsはpotential: 画像とLiDARを両方入れて学習・推論させてみよう(TinyLiDARImageNet)
+
+- 物足りなさ: 単独走行。overtakeなし。
+  - 「TinyLiDARNetでovertakeできる！」というところまで行きたい
+  - 元論文には、「他の車がいないデータのみで学習したのに、overtakeもできるようになった」と書いてあった。
+
+- 教師データ取得
+  - 1. 人(joystick): 設備や技術のある人じゃないと無理かも
+  - 2. 人(キーボード)
+  - 3. autoware
+  - 意見: autowareをうまく使おう！autoware+人の介入で教師データを作ると良いのでは
+  - 案: 
+    - autowareより強いところ①: 他チームとのデータを使える部分。
+    - autowareより強いところ②: 強化学習でautowareを超えよう(初期ポリシーは模倣学習)
+
 # 手順
 
 ```sh
