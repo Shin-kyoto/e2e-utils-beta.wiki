@@ -83,6 +83,7 @@ QoS profile:
   - 意見: autowareをうまく使おう！autoware+人の介入で教師データを作ると良いのでは
   - 案: 
     - autowareより強いところ①: 他チームとのデータを使える部分。
+　　　 - submitしたrosbagを誰でも使えるようにできれば、これが活きてくる。
     - autowareより強いところ②: 強化学習でautowareを超えよう(初期ポリシーは模倣学習)
 
 # 手順
