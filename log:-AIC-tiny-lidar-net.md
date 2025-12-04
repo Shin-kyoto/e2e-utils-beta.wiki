@@ -6,6 +6,25 @@
 
 ## 1204
 
+### 課題: 右の壁にぶつかってしまう
+
+- GNSSの位置とlocalization(EKF)の位置がずれている
+
+<details>
+<summary>課題詳細</summary>
+
+- GNSSは正しそうだが、localization(EKF)はずれていってしまう
+
+<img width="2465" height="800" alt="Screenshot from 2025-12-04 12-26-55" src="https://github.com/user-attachments/assets/2e601f99-9ee1-4489-b5db-b94a77648139" />
+
+- 壁にぶつかった後も、GNSSはずっととどまったままだが、IMUはドリフトしていく
+
+<img width="2465" height="800" alt="Screenshot from 2025-12-04 12-46-19" src="https://github.com/user-attachments/assets/ca4891e4-197d-4ffc-b25b-24e46f38bc8f" />
+
+<img width="2465" height="800" alt="Screenshot from 2025-12-04 12-46-31" src="https://github.com/user-attachments/assets/70440605-4515-47cd-9e27-717ab6c61402" />
+
+</details>
+
 ### AWSIM初期位置
 
 <details>
