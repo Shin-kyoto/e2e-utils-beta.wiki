@@ -14,6 +14,7 @@
 
 <details>
 <summary>`autoware_auto_control_msgs/msg/AckermannControlCommand`の可視化</summary>
+
 ```sh
 ❯ ros2 topic info -v /ackermann_cmd
 Type: autoware_auto_control_msgs/msg/AckermannControlCommand
@@ -34,6 +35,7 @@ QoS profile:
   Liveliness: AUTOMATIC
   Liveliness lease duration: Infinite
 ```
+
 </details>
 
 - どうやってタイムの勝負を行う？
