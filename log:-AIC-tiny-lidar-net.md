@@ -11,6 +11,31 @@
 ## 課題
 
 - control出力の可視化
+
+<details>
+<summary>`autoware_auto_control_msgs/msg/AckermannControlCommand`の可視化</summary>
+```sh
+❯ ros2 topic info -v /ackermann_cmd
+Type: autoware_auto_control_msgs/msg/AckermannControlCommand
+
+Publisher count: 1
+
+Node name: tiny_lidar_net_node
+Node namespace: /
+Topic type: autoware_auto_control_msgs/msg/AckermannControlCommand
+Endpoint type: PUBLISHER
+GID: 01.10.93.ed.8d.09.6b.1d.19.d4.c2.07.00.00.16.03.00.00.00.00.00.00.00.00
+QoS profile:
+  Reliability: RELIABLE
+  History (Depth): KEEP_LAST (1)
+  Durability: VOLATILE
+  Lifespan: Infinite
+  Deadline: Infinite
+  Liveliness: AUTOMATIC
+  Liveliness lease duration: Infinite
+```
+</details>
+
 - どうやってタイムの勝負を行う？
   - dashboardが使えない中、どうする？
 
