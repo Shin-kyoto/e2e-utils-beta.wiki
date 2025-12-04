@@ -154,6 +154,25 @@ python3 python_ws/supervised_learning/convert_weight.py --ckpt /aichallenge/ckpt
 
 ### AWSIM初期位置
 
+```sh
+(AIC_DEV) shin-kyoto@ubuntu:/aichallenge$ ros2 topic echo /localization/pose 
+header:
+  stamp:
+    sec: 11
+    nanosec: 484999743
+  frame_id: map
+pose:
+  position:
+    x: 89634.29984669974
+    y: 43126.70727668867
+    z: 0.0029158592377512326
+  orientation:
+    x: 0.0
+    y: 0.0
+    z: 0.891383140393285
+    w: 0.45325058965499987
+```
+
 <details>
 <summary>pitlaneにsponeする場合の初期位置</summary>
 
