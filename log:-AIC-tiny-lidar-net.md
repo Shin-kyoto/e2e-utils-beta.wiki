@@ -1,6 +1,79 @@
 # 方針
 
+以下のようなworkshopを実施
+
+- AWSIMからrosbagを取得
+- rosbagをdatasetに変換
+- modelを学習
+- 一周走行しきることを目指す
+- Challenge課題: pitlaneからの発進
+
+## 課題
+
+- control出力の可視化
+- どうやってタイムの勝負を行う？
+  - dashboardが使えない中、どうする？
+
 # 設計
+
+## 元実装の状態
+
+- ROS Node: https://github.com/Arata-Stu/aichallenge-2025-AT/tree/develop/aichallenge/workspace/src/aichallenge_submit/additinal_modules/control/e2e_controller
+- train code: https://github.com/Arata-Stu/aichallenge-2025-AT/tree/develop/aichallenge/python_ws/supervised_learning
+
+## 最終状態
+
+- e2e-utils-beta/src
+  - [vad_aic_launch](https://github.com/Shin-kyoto/e2e-utils-beta/tree/main/src/vad_aic_launch)
+  - [vlm_planner](https://github.com/Shin-kyoto/e2e-utils-beta/tree/main/src/vlm_planner)
+  - autoware_tiny_lidar_net
+
+- e2e-utils-beta/model_zoo
+  - tiny_lidar_net
+    - core
+    - data_conversion
+    - model_deployment
+    - train.py
+
+# 手順
+
+```sh
+~/ghq/github.com/Arata-Stu/aichallenge-2025-AT tmp/feat/tiny-lidar-net*
+❯ ./docker_run.sh dev gpu
+```
+
+```sh
+(AIC_DEV) shin-kyoto@ubuntu:/aichallenge$ ./build_autoware.bash
+```
+
+## bagからのデータセット生成
+
+```sh
+tar -xvf rosbag2_autoware.tar.gz
+```
+
+
+```sh
+python3 python_ws/supervised_learning/extract_data_from_bag.py --bags_dir /output/20251117-212414/rosbag2_autoware --outdir /output/20251117-212414/rosbag2_autoware
+```
+
+## 学習
+
+```sh
+python3 python_ws/supervised_learning/train.py 
+```
+
+`.pth`から`.npy`に変換
+
+```sh
+python3 python_ws/supervised_learning/convert_weight.py --ckpt /aichallenge/ckpts/train/2025-11-19/00-56-53/best_model.pth
+```
+
+## 推論
+
+```sh
+(AIC_DEV) shin-kyoto@ubuntu:/aichallenge$ ./run_evaluation.bash 
+```
 
 # log
 
