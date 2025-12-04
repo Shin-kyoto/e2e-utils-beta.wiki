@@ -42,4 +42,37 @@ set_initial_pose() {
 <details>
 <summary>コース上にsponeする場合の初期位置</summary>
 
+https://github.com/AutomotiveAIChallenge/aichallenge-2025/blob/b14ef3262eed9537adb667d8519f1c217943bdf5/aichallenge/publish.bash#L31
+
+```sh
+# Function to set initial pose
+# Assignment 1 set correct initial pose
+#            x: 89633.29,
+#            y: 43127.57,
+#            z: 0.8778,
+#            w: 0.4788
+set_initial_pose() {
+    echo "Setting initial pose..."
+    ros2 topic pub -1 /initialpose geometry_msgs/msg/PoseWithCovarianceStamped "{ 
+      header: {
+        frame_id: 'map'
+      },
+      pose: {
+        pose: {
+          position: {
+            x: 89634.00,
+            y: 43129.00,
+            z: 0.0
+          },
+          orientation: {
+            x: 0.0,
+            y: 0.0,
+            z: 0.8000,
+            w: 0.4000
+          }
+        }
+      }
+    }" >/dev/null
+```
+
 </details>
