@@ -8,6 +8,34 @@
 - 一周走行しきることを目指す
 - Challenge課題: pitlaneからの発進
 
+## TODO
+
+- TinyLiDARNetだけ実行できるようにする
+- branchを作成しておく
+  - 「このbranchを使えば、一発で起動できるようにする」
+  - launch file内のparamを変更する形で: reference.launch.xmlに追加
+
+## milestones
+
+### ドキュメントの状態
+
+- 0. 今の状態
+- 1. 0 + tinylidarnet(in e2e branch)実行方法記載
+  - データ変換
+    - 教師データ用のlaunch方法
+    - 変換script
+  - train
+    - colab
+  - deploy
+  - 実行
+- 2. 0 -1 + 田中さんsupportのドキュメントを記載: 最終状態
+
+### AIC
+
+- 0. 今の状態
+- 1. branch追加
+- 2. 田中さんPR merge: 7月までに
+
 ## 課題
 
 - control出力の可視化
