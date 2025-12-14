@@ -69,6 +69,33 @@ ros2 run joy joy_node
 ros2 topic echo /joy
 ```
 
+### 初期位置
+
+```sh
+    timeout 20s bash -c '
+    ros2 topic pub -1 /initialpose geometry_msgs/msg/PoseWithCovarianceStamped "{ 
+      header: {
+        frame_id: \"map\"
+      },
+      pose: {
+        pose: {
+          position: {
+            x: 89635.6375755551,
+            y: 43127.53702298448,
+            z: 0.0
+          },
+          orientation: {
+            x: 0.0,
+            y: 0.0,
+            z: 0.8991280081318729,
+            w: 0.4376857605552308
+          }
+        }
+      }
+    }"' >/dev/null
+```
+
+
 ## 課題
 
 - control出力の可視化
