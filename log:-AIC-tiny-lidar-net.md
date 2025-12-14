@@ -8,6 +8,25 @@
 - 一周走行しきることを目指す
 - Challenge課題: pitlaneからの発進
 
+## 授業内での課題
+
+### Step1. 環境構築して走らせてみよう
+
+### Step2. pure pursuitで走らせてみよう
+
+`<param name="lookahead_gain" value="0.3"/>`にしないと一周走れない
+
+### Step3. 学習データを作ってみよう
+
+- pure pursuitでrosbag保存
+- joyconで走らせる
+
+### Step4. e2e modelを学習させよう
+
+### Step5. e2e modelで一番速く走らせよう
+
+### extra stage: 複数台
+
 ## TODO
 
 - TinyLiDARNetだけ実行できるようにする
