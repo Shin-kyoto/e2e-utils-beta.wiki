@@ -351,3 +351,29 @@ set_initial_pose() {
 ```
 
 </details>
+
+# memo
+
+## 古いdocumentで抜粋した部分を以下に退避
+
+
+- `./run_evaluation.bash`を実行すると、`/aichallenge/output`にrosbagを含んだディレクトリが作成されます。
+    - このディレクトリ名は実行日時によって変化します(e.g. `20251117-193703`)。
+- このrosbagを用いて、TinyLiDARNetの学習を行います。
+
+- たとえば、`/output/20251117-193703/`の場合は、以下の`rosbag2_autoware.tar.gz`にrosbagが含まれています。
+
+```sh
+(AIC_DEV) shin-kyoto@ubuntu:/aichallenge$ ls /output/20251211-163407/rosbag2_autoware/
+metadata.yaml  rosbag2_autoware  rosbag2_autoware_0.mcap.zstd
+```
+
+- 学習に使うrosbagを展開しておきましょう。
+
+```sh
+sudo apt update && sudo apt install -y zstd
+```
+
+```sh
+zstd -d /output/*/rosbag2_autoware/*.zstd
+```
