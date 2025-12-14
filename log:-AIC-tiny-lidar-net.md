@@ -95,6 +95,28 @@ ros2 topic echo /joy
     }"' >/dev/null
 ```
 
+### pointcloud to laserscan
+
+```sh
+ros2 run pointcloud_to_laserscan pointcloud_to_laserscan_node --ros-args \
+    --remap cloud_in:=/sensing/lidar/pointcloud \
+    --remap scan:=/sensing/lidar/scan \
+```
+
+```sh
+ros2 run pointcloud_to_laserscan pointcloud_to_laserscan_node --ros-args \
+    --remap cloud_in:=/sensing/lidar/pointcloud \
+    --remap scan:=/sensing/lidar/scan \
+    -p target_frame:='lidar_link' \
+    -p range_min:=0.1 \
+    -p range_max:=10.0 \
+    -p angle_min:=-1.5708 \
+    -p angle_max:=1.5708 \
+    -p angle_increment:=0.0087 \
+    -p min_height:=-0.5 \
+    -p max_height:=0.5 \
+    -p use_sim_time:=True
+```
 
 ## 課題
 
