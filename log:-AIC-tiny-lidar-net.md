@@ -36,6 +36,20 @@
 - 1. branch追加
 - 2. 田中さんPR merge: 7月までに
 
+## tips
+
+### joyconの使用方法
+
+```sh
+ros2 run joy joy_node
+```
+
+使用方法確認
+
+```sh
+ros2 topic echo /joy
+```
+
 ## 課題
 
 - control出力の可視化
