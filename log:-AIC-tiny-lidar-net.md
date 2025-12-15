@@ -60,6 +60,10 @@
 ### joyconの使用方法
 
 ```sh
+ros2 launch teleop_manager teleop_manager.launch.xml
+```
+
+```sh
 ros2 run joy joy_node
 ```
 
